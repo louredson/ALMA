@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import {
   Brain,
@@ -57,6 +58,8 @@ const steps = [
 ];
 
 export function LandingPage() {
+  const pathname = usePathname();
+
   return (
     <div className="min-h-screen">
       <header className="fixed top-0 z-50 w-full border-b border-white/10 bg-[#0f172a]/80 backdrop-blur-lg">
@@ -68,19 +71,48 @@ export function LandingPage() {
             <span className="text-xl font-bold text-white">ALMA</span>
           </Link>
           <nav className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-            <a href="#como-funciona" className="hover:text-white transition-colors">Como funciona</a>
-            <a href="#beneficios" className="hover:text-white transition-colors">Benefícios</a>
-            <a href="#recursos" className="hover:text-white transition-colors">Recursos</a>
-            <a href="#depoimentos" className="hover:text-white transition-colors">Depoimentos</a>
+            <a
+              href="#como-funciona"
+              className="rounded-full px-3 py-1 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              Como funciona
+            </a>
+            <a
+              href="#beneficios"
+              className="rounded-full px-3 py-1 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              Benefícios
+            </a>
+            <a
+              href="#recursos"
+              className="rounded-full px-3 py-1 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              Recursos
+            </a>
+            <a
+              href="#depoimentos"
+              className="rounded-full px-3 py-1 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              Depoimentos
+            </a>
           </nav>
           <div className="flex items-center gap-2">
             <Link href="/login">
-              <Button variant="ghost" className="text-white hover:bg-white/10">
+              <Button
+                variant={pathname === "/login" ? "default" : "ghost"}
+                className={pathname === "/login" ? "bg-white text-[#0f172a]" : "text-white hover:bg-white/10"}
+              >
                 Entrar
               </Button>
             </Link>
             <Link href="/register">
-              <Button className="bg-violet-600 hover:bg-violet-500 text-white border-0">
+              <Button
+                className={
+                  pathname === "/register"
+                    ? "bg-white text-[#0f172a] border-0"
+                    : "bg-violet-600 hover:bg-violet-500 text-white border-0"
+                }
+              >
                 Solicitar demonstração
               </Button>
             </Link>
@@ -88,42 +120,56 @@ export function LandingPage() {
         </div>
       </header>
 
-      <section className="gradient-hero relative min-h-screen flex items-center pt-16 overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
+      <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
+        <div className="absolute inset-0">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              // Foto: estudante negra estudando em biblioteca (fundo do hero)
+              backgroundImage:
+                'url("https://images.pexels.com/photos/6549363/pexels-photo-6549363.jpeg?auto=compress&cs=tinysrgb&w=2000")',
+            }}
+          />
+          <div className="absolute inset-0 bg-[#0b1120]/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a]/90 via-[#0f172a]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0b1120]/70 via-transparent to-[#0b1120]/30" />
           <div className="absolute -top-40 -right-40 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl" />
           <div className="absolute bottom-0 left-0 h-80 w-80 rounded-full bg-blue-500/20 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-7xl px-4 py-24 lg:px-8 lg:py-32">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl"
-          >
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-sm text-violet-200">
-              <Sparkles className="h-4 w-4" />
-              Assistente de Learning, Mentoria e Acompanhamento Acadêmico
-            </div>
-            <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl lg:text-7xl">
-              Uma IA com <span className="gradient-text">alma</span> para transformar o futuro dos estudantes.
-            </h1>
-            <p className="mt-6 text-lg text-slate-300 md:text-xl max-w-2xl">
-              Preveja rendimento acadêmico, identifique alunos em risco e ofereça mentoria adaptativa — tudo em uma plataforma educacional inteligente.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link href="/login">
-                <Button size="lg" className="bg-white text-[#0f172a] hover:bg-slate-100">
-                  Entrar na plataforma
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/register">
-                <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
-                  Solicitar demonstração
-                </Button>
-              </Link>
-            </div>
-          </motion.div>
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="max-w-xl"
+            >
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full glass px-4 py-2 text-sm text-violet-200">
+                <Sparkles className="h-4 w-4" />
+                Assistente de Learning, Mentoria e Acompanhamento Acadêmico
+              </div>
+              <h1 className="text-4xl font-bold leading-tight text-white md:text-6xl lg:text-6xl">
+                Uma IA com <span className="gradient-text">alma</span> para transformar o futuro dos estudantes.
+              </h1>
+              <p className="mt-6 text-lg text-slate-300 md:text-xl max-w-2xl">
+                Preveja rendimento acadêmico, identifique alunos em risco e ofereça mentoria adaptativa — tudo em uma
+                plataforma educacional inteligente.
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link href="/login">
+                  <Button size="lg" className="bg-white text-[#0f172a] hover:bg-slate-100">
+                    Entrar na plataforma
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </Link>
+                <Link href="/register">
+                  <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10">
+                    Solicitar demonstração
+                  </Button>
+                </Link>
+              </div>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -131,7 +177,7 @@ export function LandingPage() {
             transition={{ delay: 0.3, duration: 0.7 }}
             className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4"
           >
-            {landingStats.map((stat, i) => (
+            {landingStats.map((stat) => (
               <div key={stat.label} className="glass rounded-2xl p-5 text-center">
                 <p className="text-2xl font-bold text-white md:text-3xl">
                   <AnimatedCounter target={stat.value} suffix={stat.suffix} />
